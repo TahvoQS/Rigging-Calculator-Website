@@ -1,0 +1,338 @@
+/* =========================================
+   0. CSS VARIABLES
+   ========================================= */
+:root {
+    --bg-base: #1e1f22;     
+    --bg-elevated: #2b2d31; 
+    --bg-darker: #111214;
+    
+    --accent-gold: #C79752;
+    --accent-green: #00C745;
+    --accent-green-hover: #00a639;
+    --accent-blue: #5373C8;
+    --accent-red: #bf616a;
+    
+    --text-primary: #ffffff;
+    --text-secondary: #e3e5e8;
+    --text-muted: #aaaaaa;
+
+    --font-stack: system-ui, -apple-system, Arial, sans-serif;
+    --radius-lg: 8px;
+    --radius-sm: 6px;
+}
+
+/* =========================================
+   1. GLOBAL RESET & BASE STYLES
+   ========================================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-stack);
+    background-color: var(--bg-base); 
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased; 
+}
+
+/* =========================================
+   2. MAIN LAYOUT
+   ========================================= */
+.siteContainer {
+    display: grid;
+    grid-template-columns: min(100vh, 55vw) 1fr; 
+    height: 100vh; 
+    overflow: hidden; 
+}
+
+/* =========================================
+   3. LEFT SIDE
+   ========================================= */
+.leftSide {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-base); 
+    padding: 30px; 
+    gap: 20px;
+    overflow-y: auto;
+}
+
+.visualStack {
+    display: grid;
+    place-items: center; 
+    width: 100%;
+    position: relative;
+    container-type: inline-size;
+}
+
+.graphics, .inputBoxes {
+    grid-area: 1 / 1; 
+    width: 100%;
+}
+
+.graphics svg {
+    width: 100%;
+    display: block; 
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.inputBoxes {
+    z-index: 2; 
+    pointer-events: none; 
+    height: 100%;
+}
+
+.mirroredShape { 
+    transform-origin: center;
+    transform: scale(-1, 1);
+}
+
+/* Dynamic Overlays */
+.input-overlay {
+    position: absolute; 
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(1px, 1cqi, 6px);
+    padding: clamp(2px, 1.5cqi, 8px);
+    border-radius: var(--radius-sm);
+    border: .5px solid var(--accent-gold);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    background: var(--bg-elevated); 
+}
+
+.input-overlay label {
+    color: var(--accent-gold);
+    font-weight: 700;
+    font-size: clamp(0.5rem, 2cqi, 0.85rem);
+}
+
+.input-overlay input {
+    text-align: center;
+    background-color: var(--bg-base); 
+    color: var(--text-primary);
+    border: 1px solid #444; 
+    border-radius: 4px;
+    font-weight: bold;
+    outline: none;
+    width: clamp(30px, 10cqi, 60px);
+    padding: clamp(1px, 1cqi, 6px) 2px;
+    font-size: clamp(0.6rem, 2.5cqi, 1rem);
+    transition: border-color 0.2s;
+}
+
+.input-overlay input:focus { border-color: var(--accent-blue); }
+
+/* Remove number spinners */
+input[type="number"] { -moz-appearance: textfield; }
+input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* OVERLAY POSITIONS */
+.spanPos { top: 15%; left: 50%; transform: translateX(-50%); }
+.leftCantPos { top: 15%; left: 8%; }
+.rightCantPos { top: 15%; right: 8%; }
+
+/* System Specs Bottom Bar */
+.systemSpecs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    background: var(--bg-elevated);
+    padding: 15px;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.spec-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.spec-item label {
+    color: var(--accent-gold);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.spec-item input {
+    width: 100%;
+    text-align: center;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    border: 1px solid #444;
+    border-radius: 4px;
+    padding: 6px;
+    font-size: 0.9rem;
+    outline: none;
+}
+.spec-item input:focus { border-color: var(--accent-blue); }
+
+/* =========================================
+   4. RIGHT SIDE (Table & Results)
+   ========================================= */
+.rightSide {
+    display: flex;
+    flex-direction: column;
+    padding: 30px 30px 30px 0; 
+    height: 100vh;
+    gap: 20px;
+}
+
+/* Load Table Area */
+.tableContainer {
+    background: var(--bg-elevated);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.tableHeader {
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-darker);
+    border-bottom: 2px solid var(--accent-gold);
+}
+
+.tableHeader h3 { font-size: 1.1rem; letter-spacing: 1px; }
+
+.secondaryBtn {
+    background: var(--accent-blue);
+    color: var(--text-primary);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: opacity 0.2s;
+}
+.secondaryBtn:hover { opacity: 0.8; }
+
+.tableScrollWrap {
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: var(--bg-darker);
+    color: var(--text-muted);
+    padding: 10px;
+    text-align: left;
+    font-size: 0.85rem;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    border-right: 1px solid #444; 
+}
+
+th:last-child {
+    border-right: none; 
+}
+
+td {
+    padding: 0;
+    border-bottom: 1px solid #444;
+    border-right: 1px solid #444; 
+}
+
+td:last-child {
+    border-right: none;
+}
+
+td input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    padding: 12px 10px;
+    font-size: 0.95rem;
+    outline: none;
+}
+td input:focus { background: rgba(255, 255, 255, 0.05); }
+
+/* Results Area */
+.results {
+    background: var(--bg-elevated); 
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.helpText { margin-bottom: 15px; color: var(--text-muted); font-size: 0.9rem; }
+
+#calculateBtn {
+    background: var(--accent-green);
+    color: var(--text-primary);
+    border: none;
+    padding: 14px 24px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    width: 100%;
+    margin-bottom: 15px;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+#calculateBtn:hover { background: var(--accent-green-hover); }
+#calculateBtn:active { transform: scale(0.98); }
+
+.resultBox {
+    background: var(--bg-base); 
+    padding: 20px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--accent-gold);
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.result-group {
+    text-align: left;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    font-size: 1.1rem;
+}
+
+.result-group h3 {
+    margin-bottom: 10px;
+    color: var(--accent-gold);
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 4px;
+}
+
+.result-group strong { color: var(--text-primary); margin-right: 5px; }
+
+/* =========================================
+   5. RESPONSIVE MOBILE STACKING
+   ========================================= */
+@media (max-width: 960px) {
+    .siteContainer {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+    }
+    .leftSide { padding: 15px; }
+    .rightSide { padding: 15px; height: auto; }
+    
+    .systemSpecs { grid-template-columns: repeat(2, 1fr); }
+    .resultBox { flex-direction: column; align-items: center; gap: 20px; }
+    .result-group { text-align: center; }
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bridle Calculator</title>
+    <link rel="stylesheet" href="bridle.css">
+</head>
+<body>
+    
+    <div class="siteContainer">
+
+        <div class="leftSide">
+
+            <!-- GRAPHICS -->
+            <div class="graphics">
+                <svg viewBox="0 0 500 500" style="background:#404247;">
+
+                    <line x1="50" y1="70" x2="50" y2="250" stroke="#C79752" stroke-width="1" stroke-linecap="round" stroke-dasharray="8, 8"/>
+                    <line x1="50" y1="250" x2="250" y2="250" stroke="#C79752" stroke-width="1" stroke-linecap="round" stroke-dasharray="8, 8"/>
+                    <line x1="50" y1="70" x2="50" y2="250" stroke="#C79752" stroke-width="1" stroke-linecap="round" stroke-dasharray="8, 8" class="mirroredShape" />
+                    <line x1="50" y1="250" x2="250" y2="250" stroke="#C79752" stroke-width="1" stroke-linecap="round" stroke-dasharray="8, 8" class="mirroredShape" />
+
+                    <line x1="50" y1="70" x2="250" y2="250" stroke="#C70500" stroke-width="8" stroke-linecap="round" />
+                    <line x1="50" y1="70" x2="250" y2="250" stroke="#00C745" stroke-width="8" stroke-linecap="round" class="mirroredShape"/>
+
+                    <line x1="250" y1="250" x2="250" y2="350" stroke="#5373C8" stroke-width="8" stroke-linecap="round" />
+
+                    <rect x="30" y="30" width="40" height="40" fill="#00000" rx="5"/>
+                    <rect x="30" y="30" width="40" height="40" fill="#00000" rx="5" class="mirroredShape" />
+
+                    <path d="M 300,190 A 60,60 0 0,0 200,190" fill="none" stroke="#C79752" stroke-width="1" stroke-dasharray="8, 8"/> 
+
+                </svg>
+            </div>
+
+            <!-- USER INPUT BOXES -->
+            <div class="inputBoxes">
+
+                <div class="input-overlay L1Run">
+                    <label>L1 Run (ft)</label>
+                    <input type="number" id="L1Run" placeholder=" ">
+                </div>
+                        
+                <div class="input-overlay L2Run">
+                    <label>L2 Run (ft)</label>
+                    <input type="number" id="L2Run" placeholder=" ">
+                </div>
+                        
+                <div class="input-overlay L1Rise">
+                    <label>L1 Rise (ft)</label>
+                    <input type="number" id="L1Rise" placeholder=" ">
+                </div>
+                        
+                <div class="input-overlay L2Rise">
+                    <label>L2 Rise (ft)</label>
+                    <input type="number" id="L2Rise" placeholder=" ">
+                </div>
+                        
+                <div class="input-overlay load">
+                    <label>Load (lbs)</label>
+                    <input type="number" id="load" placeholder=" ">
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="rightSide">
+
+            <!-- RESULTS AREA -->
+            <div class="results">
+
+                <p class="helpText">Fill out the dimensions, then press Calculate.</p>
+                <button id="calculateBtn">Calculate</button>
+                <div id="resultBox" class="resultBox">
+                    Ready for dimensions...
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT LINK -->
+    <script src="bridle.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,140 @@
+/* =========================================
+   0. CSS VARIABLES (Matches your palette)
+   ========================================= */
+:root {
+    --bg-base: #1e1f22;     
+    --bg-elevated: #2b2d31; 
+    --bg-darker: #111214;
+    
+    --accent-gold: #C79752;
+    --accent-green: #00C745;
+    --accent-blue: #5373C8;
+    
+    --text-primary: #ffffff;
+    --text-secondary: #e3e5e8;
+    --text-muted: #aaaaaa;
+
+    --font-stack: system-ui, -apple-system, Arial, sans-serif;
+    --radius-lg: 8px;
+    --radius-sm: 6px;
+}
+
+/* =========================================
+   1. GLOBAL RESET & BASE
+   ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-stack);
+    background-color: var(--bg-base); 
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* =========================================
+   2. LAYOUT & HERO
+   ========================================= */
+.homeContainer {
+    max-width: 1000px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.hero {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    color: var(--accent-gold);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.hero p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+/* =========================================
+   3. CARD GRID
+   ========================================= */
+.cardGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.toolCard {
+    background: var(--bg-elevated);
+    border-radius: var(--radius-lg);
+    padding: 40px 30px;
+    text-decoration: none;
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 1px solid #444;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.toolCard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+/* Specific Card Accents */
+.trussCard:hover { border-color: var(--accent-gold); }
+.bridleCard:hover { border-color: var(--accent-gold); }
+
+.cardIcon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 20px;
+    color: var(--text-secondary);
+    transition: color 0.2s ease;
+}
+
+.trussCard:hover .cardIcon { color: var(--accent-blue); }
+.bridleCard:hover .cardIcon { color: var(--accent-blue); }
+
+.toolCard h2 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.toolCard p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* =========================================
+   4. FOOTER
+   ========================================= */
+footer {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+footer p {
+    color: #666;
+    font-size: 0.85rem;
+}
